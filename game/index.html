@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIMA HURUF — a five-letter word chase</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <h1>LIMA <span class="gold">HURUF</span></h1>
+    <p class="tagline">Guess the five-letter word in six tries — and strike gold on the Golden Tile.</p>
+    <div class="hud">
+      <span id="mode-label">📅 Daily word</span>
+      <span id="score-label">Score 0</span>
+      <span id="streak-label">Streak 0 🔥</span>
+      <span id="hints-label">Hints 2/2</span>
+    </div>
+  </header>
+
+  <section id="howto" class="howto hidden">
+    <h2>How to play</h2>
+    <ul>
+      <li><strong>Goal:</strong> guess the hidden 5-letter word in <strong>6 tries</strong>.</li>
+      <li>Type with your keyboard or tap the keys below, then press <strong>ENTER</strong>.</li>
+      <li><span class="sw correct">🟩</span> Green = right letter, right place.
+          <span class="sw present">🟨</span> Amber = right letter, wrong place.
+          <span class="sw absent">⬜</span> Grey = not in the word.</li>
+      <li><strong>★ The Golden Tile:</strong> one square each round is golden. Land the
+          correct letter on it for a <strong>+50 bonus</strong> and a star.</li>
+      <li><strong>Hint:</strong> reveals one letter of the word (2 per round, −25 pts each).</li>
+      <li><strong>Modes:</strong> 📅 Daily — one shared word a day. 🎲 Random — a fresh word every round.</li>
+    </ul>
+  </section>
+
+  <div id="message" class="message" role="status"></div>
+  <div id="board"></div>
+
+  <div class="controls">
+    <button id="hint-btn" class="btn">💡 Hint (−25)</button>
+    <button id="howto-btn" class="btn">❓ How to play</button>
+    <button id="mode-btn" class="btn">Switch to Random</button>
+    <button id="newword-btn" class="btn">New word ↻</button>
+  </div>
+
+  <div id="keyboard"></div>
+
+  <section id="endcard" class="endcard hidden">
+    <h2 id="end-title"></h2>
+    <div id="end-body"></div>
+    <button id="next-btn" class="btn primary">Play another word →</button>
+  </section>
+
+  <footer class="foot">
+    LIMA HURUF — an original word game. No account, no network, just letters.
+  </footer>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
