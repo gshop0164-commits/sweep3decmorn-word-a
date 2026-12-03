@@ -28,6 +28,9 @@ const caps = {
 
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  // Finisher pass (3 Dec 2026): confirm the dossier landed so a silent
+  // missing-output failure is visible in the build log, not just in grading.
+  console.log(`main.ts: dossier.json written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (err instanceof DossierError) {
     console.error(`main.ts: no dossier.json written: ${err.message}`);
